@@ -56,5 +56,6 @@ final readonly class Handler
             echo 'Дискриминант= ' . $equation->discriminant . '<br>';
             echo 'Ответ= '.$equation->answer . '<br><br>';
         }
+        return '';
     }
 }
