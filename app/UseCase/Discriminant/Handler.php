@@ -45,4 +45,16 @@ final readonly class Handler
         }
 
     }
+    public function equationList() : string
+    {
+        foreach (Equation::all() as $equation)
+        {
+            echo 'Решение: '. $equation->id . '<br>';
+            echo 'Значение A= '. $equation->ValueA. '<br>';
+            echo 'Значение B= '.$equation->ValueB. '<br>';
+            echo 'Значение C= '.$equation->ValueC. '<br>';
+            echo 'Дискриминант= ' . $equation->discriminant . '<br>';
+            echo 'Ответ= '.$equation->answer . '<br><br>';
+        }
+    }
 }
