@@ -2,8 +2,6 @@
 
 namespace App\UseCase\PythagoreanTheorem;
 
-use App\Http\Controllers\PythagoreanTheorem\PythagoreanTheoremResult;
-
 class Handler
 {
     public function __invoke(int $catheterA, int $catheterB) : PythagoreanTheoremResult

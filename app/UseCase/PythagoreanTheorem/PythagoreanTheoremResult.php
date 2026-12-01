@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\PythagoreanTheorem;
+namespace App\UseCase\PythagoreanTheorem;
 
 readonly class PythagoreanTheoremResult
 {
