@@ -30,7 +30,7 @@ class WayController
         $speed = $request['speed'];
         $time = $request['time'];
         $useCase = new Handler();
-        $way = $useCase($time, $speed);
+        $way = $useCase($speed, $time);
 
         echo 'Скорость = ' . $way->speed . '<br>';
         echo 'Время = ' . $way->time . '<br>';
