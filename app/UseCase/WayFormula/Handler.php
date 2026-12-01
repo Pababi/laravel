@@ -2,8 +2,6 @@
 
 namespace App\UseCase\WayFormula;
 
-use App\Http\Controllers\WayFormula\WayResult;
-
 class Handler
 {
     public function __invoke(int $speed, int $time) : WayResult

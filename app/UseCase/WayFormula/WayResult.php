@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\WayFormula;
+namespace App\UseCase\WayFormula;
 
 readonly class WayResult
 {
