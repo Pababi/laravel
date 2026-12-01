@@ -2,8 +2,6 @@
 
 namespace App\UseCase\LengthCircle;
 
-use App\Http\Controllers\LengthCircle\LengthCircleResult;
-
 class Handler
 {
     public function __invoke(int $radius): LengthCircleResult

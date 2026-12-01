@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\LengthCircle;
+namespace App\UseCase\LengthCircle;
 
 readonly class LengthCircleResult
 {
