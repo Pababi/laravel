@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\SphereArea;
 
+use App\UseCase\SphereArea\Handler;
+
 class SphereAreaController
 {
-    private function sphereArea( int $radius): SphereAreaResult
-    {
-        $sphereArea = 4 * pi() * $radius * $radius;
-        return new SphereAreaResult($radius, $sphereArea);
-    }
+
 
     public function sphereAreaForm(): void
     {
@@ -30,7 +28,8 @@ class SphereAreaController
     public function sphereAreaFormPost(SphereAreaRequest $request):void
     {
         $radius = $request['radius'];
-        $sphereArea = $this->sphereArea($radius);
+        $useCase = new Handler();
+        $sphereArea = $useCase($radius);
         echo 'Радиус = '. $sphereArea->radius . '<br>';
         echo 'π= '. pi() . '<br>';
         echo 'Площадь сферы = ' . $sphereArea->sphereArea . '<br>';
