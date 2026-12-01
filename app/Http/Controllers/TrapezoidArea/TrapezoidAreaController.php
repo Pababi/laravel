@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\TrapezoidArea;
 
+use App\UseCase\TrapezoidArea\Handler;
+
 class TrapezoidAreaController
 {
-    private function trapezoidArea(int $lengthA, int $lengthB, int $height): TrapezoidAreaResult
-    {
-        $trapezoidArea = ($lengthA + $lengthB)/2 * $height;
-        return new TrapezoidAreaResult($lengthA, $lengthB, $height, $trapezoidArea);
-    }
+
 
     public function trapezoidAreaForm(): void
     {
@@ -34,7 +32,8 @@ class TrapezoidAreaController
         $lengthA = $request['lengthA'];
         $lengthB = $request['lengthB'];
         $height = $request['height'];
-        $trapezoidArea = $this->trapezoidArea($lengthA, $lengthB, $height);
+        $useCase = new Handler();
+        $trapezoidArea = $useCase($lengthA, $lengthB, $height);
         echo 'Длина A= '. $trapezoidArea->lengthA . '<br>';
         echo 'Длина B= '. $trapezoidArea->lengthB . '<br>';
         echo 'Высота = '. $trapezoidArea->height . '<br>';
