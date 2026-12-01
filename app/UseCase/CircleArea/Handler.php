@@ -2,8 +2,6 @@
 
 namespace App\UseCase\CircleArea;
 
-use App\Http\Controllers\CircleArea\AreaCircleResult;
-
 class Handler
 {
     public function __invoke(float $radius): AreaCircleResult

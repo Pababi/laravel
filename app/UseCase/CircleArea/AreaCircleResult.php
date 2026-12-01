@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\CircleArea;
+namespace App\UseCase\CircleArea;
 
 readonly class AreaCircleResult
 {
