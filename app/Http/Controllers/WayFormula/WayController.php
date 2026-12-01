@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\WayFormula;
 
+use App\UseCase\WayFormula\Handler;
+
 class WayController
 {
-    private function way(int $speed, int $time): WayResult
-    {
-        $way = $speed * $time;
-        return new WayResult($time, $speed, $way);
-    }
+
 
     public function wayForm(): void
     {
@@ -31,7 +29,8 @@ class WayController
     {
         $speed = $request['speed'];
         $time = $request['time'];
-        $way = $this->way($time, $speed);
+        $useCase = new Handler();
+        $way = $useCase($time, $speed);
 
         echo 'Скорость = ' . $way->speed . '<br>';
         echo 'Время = ' . $way->time . '<br>';
