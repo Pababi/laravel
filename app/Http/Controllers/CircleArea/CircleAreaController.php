@@ -2,14 +2,10 @@
 
 namespace App\Http\Controllers\CircleArea;
 
+use App\UseCase\CircleArea\Handler;
+
 class CircleAreaController
 {
-    private function areaCircle(int $radius): AreaCircleResult
-    {
-        $pi = 3.14;
-        $area = $pi * $radius * $radius;
-        return new AreaCircleResult($pi, $area);
-    }
 
     public function circleForm(): void
     {
@@ -32,11 +28,12 @@ class CircleAreaController
 
     public function circleFormPost(CircleAreaRequest $request): void
     {
-        $data = $request->all();
         $radius = $request['radius'];
-        $circleAreaResult = $this->areaCircle($radius);
-        echo "π= " . $circleAreaResult->pi . '<br>';
-        echo "R= " . $radius . '<br>';
-        echo "Площадь круга = " . $circleAreaResult->area . '<br>';
+        $useCase = new Handler();
+        $areaResult = $useCase($radius);
+        echo 'Радиус = '. $areaResult->radius . '<br>';
+        echo 'Число Пи = '. $areaResult->pi . '<br>';
+        echo 'Площадь круга = '. $areaResult->area . '<br>';
+
     }
 }
