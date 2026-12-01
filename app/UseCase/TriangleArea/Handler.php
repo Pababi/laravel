@@ -2,8 +2,6 @@
 
 namespace App\UseCase\TriangleArea;
 
-use App\Http\Controllers\TriangleArea\TriangleAreaResult;
-
 class Handler
 {
     public function __invoke(int $height, int $length) : TriangleAreaResult

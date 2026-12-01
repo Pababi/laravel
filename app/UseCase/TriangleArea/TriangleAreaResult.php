@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\TriangleArea;
+namespace App\UseCase\TriangleArea;
 
 readonly class TriangleAreaResult
 {
