@@ -2,8 +2,6 @@
 
 namespace App\UseCase\EinsteinFormula;
 
-use App\Http\Controllers\EinsteinFormula\EinsteinFormulaResult;
-
 class Handler
 {
     public function __invoke(int $weight) : EinsteinFormulaResult

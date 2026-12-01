@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\EinsteinFormula;
+namespace App\UseCase\EinsteinFormula;
 
 readonly class EinsteinFormulaResult
 {
