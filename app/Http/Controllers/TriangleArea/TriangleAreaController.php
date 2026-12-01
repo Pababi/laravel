@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\TriangleArea;
 
+use App\UseCase\TriangleArea\Handler;
+
 class TriangleAreaController
 {
-    private function triangleArea(int $height, int $length): TriangleAreaResult
-    {
-        $area = 1 / 2 * $length * $height;
-        return new TriangleAreaResult($length, $height, $area);
-    }
+
 
     public function triangleAreaForm(): void
     {
@@ -33,7 +31,8 @@ class TriangleAreaController
     {
         $height = $request['height'];
         $length = $request['length'];
-        $area = $this->triangleArea($height, $length);
+        $useCase = new Handler();
+        $area = $useCase($height, $length);
 
         echo 'Высота = ' . $area->height. '<br>';
         echo 'Длина основания = ' . $area->length . '<br>';
