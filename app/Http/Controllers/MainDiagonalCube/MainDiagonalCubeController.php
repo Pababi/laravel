@@ -2,13 +2,10 @@
 
 namespace App\Http\Controllers\MainDiagonalCube;
 
+use App\UseCase\MainDiagonalCube\Handler;
+
 class MainDiagonalCubeController
 {
-    private function mainDiagonalCube(int $length): MainDiagonalCubeResult
-    {
-        $diagonal = $length * sqrt(3);
-        return new MainDiagonalCubeResult($length, $diagonal);
-    }
 
     public function mainDiagonalCubeForm(): void
     {
@@ -28,7 +25,8 @@ class MainDiagonalCubeController
     public function mainDiagonalCubeFormPost(MainDiagonalCubeRequest $request): void
     {
         $length = $request['length'];
-        $diagonal = $this->mainDiagonalCube($length);
+        $useCase = new Handler();
+        $diagonal = $useCase($length);
         echo 'Длина = ' . $diagonal->length . '<br>';
         echo 'Главная диагональ куба = ' . $diagonal->diagonal . '<br>';
     }
