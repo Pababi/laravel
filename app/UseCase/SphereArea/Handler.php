@@ -2,8 +2,6 @@
 
 namespace App\UseCase\SphereArea;
 
-use App\Http\Controllers\SphereArea\SphereAreaResult;
-
 class Handler
 {
     public function __invoke(int $radius) : SphereAreaResult

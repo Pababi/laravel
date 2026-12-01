@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\SphereArea;
+namespace App\UseCase\SphereArea;
 
 readonly class SphereAreaResult
 {
