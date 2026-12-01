@@ -2,8 +2,6 @@
 
 namespace App\UseCase\MainDiagonalCube;
 
-use App\Http\Controllers\MainDiagonalCube\MainDiagonalCubeResult;
-
 class Handler
 {
     public function __invoke(int $length) : MainDiagonalCubeResult

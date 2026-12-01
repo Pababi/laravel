@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MainDiagonalCube;
+namespace App\UseCase\MainDiagonalCube;
 
 readonly class MainDiagonalCubeResult
 {
