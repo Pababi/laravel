@@ -2,14 +2,10 @@
 
 namespace App\Http\Controllers\EinsteinFormula;
 
+use App\UseCase\EinsteinFormula\Handler;
+
 class EinsteinFormulaController
 {
-    private function einsteinFormula(int $weight): EinsteinFormulaResult
-    {
-        $speedLight = 299792458;
-        $energy = $weight * $speedLight * $speedLight;
-        return new EinsteinFormulaResult($speedLight, $energy);
-    }
     public function einsteinFormulaForm(): void
     {
         $html = '<form action="/einstein" method="post">
@@ -30,11 +26,11 @@ class EinsteinFormulaController
     public function einsteinFormulaFormPost(EinsteinFormulaRequest $request): void
     {
         $weight = $request['weight'];
-        $einsteinFormulaResult = $this->einsteinFormula($weight);
-
-        echo 'Масса= '. $weight . '<br>';
-        echo 'Скорость света= '. $einsteinFormulaResult->speedLight . '<br>';
-        Echo 'Эквивалентность массы и энергии= '. $einsteinFormulaResult->energy . '<br>';
+        $useCase = new Handler();
+        $einsteinResult = $useCase($weight);
+        echo 'Вес = '. $einsteinResult->weight . '<br>';
+        echo 'Скорость света = '. $einsteinResult->speedLight . '<br>';
+        echo 'Энергия объекта = '. $einsteinResult->energy . '<br>';
     }
 
 }
