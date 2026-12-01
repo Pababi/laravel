@@ -2,7 +2,7 @@
 
 namespace App\UseCase\EinsteinFormula;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $weight) : EinsteinFormulaResult
 {

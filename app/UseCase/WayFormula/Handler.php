@@ -2,7 +2,7 @@
 
 namespace App\UseCase\WayFormula;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $speed, int $time) : WayResult
     {

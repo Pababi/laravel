@@ -2,7 +2,7 @@
 
 namespace App\UseCase\TrapezoidArea;
 
-readonly class TrapezoidAreaResult
+final readonly class TrapezoidAreaResult
 {
     public function __construct
     (

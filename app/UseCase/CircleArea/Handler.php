@@ -2,7 +2,7 @@
 
 namespace App\UseCase\CircleArea;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(float $radius): AreaCircleResult
     {

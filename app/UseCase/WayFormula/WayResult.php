@@ -2,7 +2,7 @@
 
 namespace App\UseCase\WayFormula;
 
-readonly class WayResult
+final readonly class WayResult
 {
     public function __construct(
         public int $time,

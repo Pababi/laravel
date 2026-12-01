@@ -2,7 +2,7 @@
 
 namespace App\UseCase\SphereArea;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $radius) : SphereAreaResult
     {

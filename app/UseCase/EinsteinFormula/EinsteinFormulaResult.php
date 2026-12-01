@@ -2,7 +2,7 @@
 
 namespace App\UseCase\EinsteinFormula;
 
-readonly class EinsteinFormulaResult
+final readonly class EinsteinFormulaResult
 {
     public function __construct(
         public int $speedLight,

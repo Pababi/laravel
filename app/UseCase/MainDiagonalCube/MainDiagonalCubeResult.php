@@ -2,7 +2,7 @@
 
 namespace App\UseCase\MainDiagonalCube;
 
-readonly class MainDiagonalCubeResult
+final class MainDiagonalCubeResult
 {
     public function __construct(
         public int $length,

@@ -2,7 +2,7 @@
 
 namespace App\UseCase\PythagoreanTheorem;
 
-readonly class PythagoreanTheoremResult
+final readonly class PythagoreanTheoremResult
 {
     public function __construct(
         public int $catheterA,

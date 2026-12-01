@@ -2,7 +2,7 @@
 
 namespace App\UseCase\MiddleLineTrapezoid;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $lengthA, int $lengthB): MiddleLineTrapezoidResult
     {

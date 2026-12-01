@@ -2,7 +2,7 @@
 
 namespace App\UseCase\MainDiagonalCube;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $length) : MainDiagonalCubeResult
     {

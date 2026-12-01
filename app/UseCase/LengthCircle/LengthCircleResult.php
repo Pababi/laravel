@@ -2,7 +2,7 @@
 
 namespace App\UseCase\LengthCircle;
 
-readonly class LengthCircleResult
+final readonly class LengthCircleResult
 {
     public function __construct(
         public float $pi,

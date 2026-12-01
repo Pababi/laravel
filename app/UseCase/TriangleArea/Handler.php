@@ -2,7 +2,7 @@
 
 namespace App\UseCase\TriangleArea;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $height, int $length) : TriangleAreaResult
     {

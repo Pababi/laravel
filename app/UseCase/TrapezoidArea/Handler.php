@@ -2,7 +2,7 @@
 
 namespace App\UseCase\TrapezoidArea;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $lengthA, int $lengthB, int $height) : TrapezoidAreaResult
     {

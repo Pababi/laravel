@@ -2,7 +2,7 @@
 
 namespace App\UseCase\PythagoreanTheorem;
 
-class Handler
+final readonly class Handler
 {
     public function __invoke(int $catheterA, int $catheterB) : PythagoreanTheoremResult
     {

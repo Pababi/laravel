@@ -2,7 +2,7 @@
 
 namespace App\UseCase\MiddleLineTrapezoid;
 
-readonly class MiddleLineTrapezoidResult
+final readonly class MiddleLineTrapezoidResult
 {
     public function __construct
     (

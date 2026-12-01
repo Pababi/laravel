@@ -2,7 +2,7 @@
 
 namespace App\UseCase\CircleArea;
 
-readonly class AreaCircleResult
+final readonly class AreaCircleResult
 {
     public function __construct(
         public float $pi,

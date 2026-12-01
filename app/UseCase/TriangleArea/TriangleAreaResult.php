@@ -2,7 +2,7 @@
 
 namespace App\UseCase\TriangleArea;
 
-readonly class TriangleAreaResult
+final readonly class TriangleAreaResult
 {
     public function __construct(
         public int $length,
