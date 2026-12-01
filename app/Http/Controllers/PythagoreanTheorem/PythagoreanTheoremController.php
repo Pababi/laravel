@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\PythagoreanTheorem;
 
+use App\UseCase\PythagoreanTheorem\Handler;
+
 class PythagoreanTheoremController
 {
-    private function pythagoreanTheorem(int $catheterA, int $catheterB): PythagoreanTheoremResult
-    {
-        $hypotenuse = sqrt($catheterA * $catheterA + $catheterB * $catheterB);
-        return new PythagoreanTheoremResult($catheterA, $catheterB, $hypotenuse);
-    }
+
 
     public function pythagoreanForm(): void
     {
@@ -30,7 +28,8 @@ class PythagoreanTheoremController
     {
         $catheterA = $request['catheterA'];
         $catheterB = $request['catheterB'];
-        $hypotenuse = $this->pythagoreanTheorem($catheterA, $catheterB);
+        $useCase = new Handler();
+        $hypotenuse = $useCase($catheterA, $catheterB);
         echo 'Катет А= '. $hypotenuse->catheterA .'<br>';
         echo 'Катет B= '. $hypotenuse->catheterB .'<br>';
         echo 'Гипотенуза= '. $hypotenuse->hypotenuse;
