@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\TrapezoidArea;
+namespace App\UseCase\TrapezoidArea;
 
 readonly class TrapezoidAreaResult
 {

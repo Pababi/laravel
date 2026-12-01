@@ -2,8 +2,6 @@
 
 namespace App\UseCase\TrapezoidArea;
 
-use App\Http\Controllers\TrapezoidArea\TrapezoidAreaResult;
-
 class Handler
 {
     public function __invoke(int $lengthA, int $lengthB, int $height) : TrapezoidAreaResult
