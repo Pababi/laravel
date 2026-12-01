@@ -2,8 +2,6 @@
 
 namespace App\UseCase\MiddleLineTrapezoid;
 
-use App\Http\Controllers\MiddleLineTrapezoid\MiddleLineTrapezoidResult;
-
 class Handler
 {
     public function __invoke(int $lengthA, int $lengthB): MiddleLineTrapezoidResult

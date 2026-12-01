@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MiddleLineTrapezoid;
+namespace App\UseCase\MiddleLineTrapezoid;
 
 readonly class MiddleLineTrapezoidResult
 {
