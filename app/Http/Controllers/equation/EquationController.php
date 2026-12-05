@@ -6,26 +6,19 @@ use App\UseCase\Discriminant\Handler;
 
 class EquationController
 {
-    public function equationForm() : void
+    public function equationForm(): string
     {
-        $html = '
+        $result = '
         <form method="POST" action="/equation">
         <input type="text" name="a" placeholder="Значение A">
         <input type="text" name="b" placeholder="Значение B">
         <input type="text" name="c" placeholder="Значение C">
         <input type="submit" value="Посчитать"></form>';
-        echo $html;
-        $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
-            foreach ($errors->all() as $message) {
-                echo '<span style="color:red">' . $message . '</span>';
-            }
-        }
-
+        return $result;
     }
 
 
-    public function equationFormPost(EquationRequest $request) : void
+    public function equationFormPost(EquationRequest $request): string
     {
         $a = $request['a'];
         $b = $request['b'];
@@ -33,18 +26,12 @@ class EquationController
 
         $useCase = new Handler();
         $discriminant = $useCase($a, $b, $c);
-        echo 'Дискриминант = ' . $discriminant->discriminant . '<br>';
-        echo $discriminant->x .'<br>';
-        echo "Данное решение получено с данных a = $discriminant->a,
+        $result = 'Дискриминант = ' . $discriminant->discriminant . '<br>'
+            . $discriminant->x . '<br>'
+            . "Данное решение получено с данных a = $discriminant->a,
         b = $discriminant->b,
         c = $discriminant->c";
-
-
-
-
-
-//
-
+        return $result;
     }
 
 }
