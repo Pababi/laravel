@@ -6,7 +6,7 @@ use App\UseCase\Discriminant\Handler;
 
 class EquationController
 {
-    public function equationForm() : void
+    public function equationForm(): void
     {
         $html = '
         <form method="POST" action="/equation">
@@ -25,7 +25,7 @@ class EquationController
     }
 
 
-    public function equationFormPost(EquationRequest $request) : void
+    public function equationFormPost(EquationRequest $request): string
     {
         $a = $request['a'];
         $b = $request['b'];
@@ -33,18 +33,12 @@ class EquationController
 
         $useCase = new Handler();
         $discriminant = $useCase($a, $b, $c);
-        echo 'Дискриминант = ' . $discriminant->discriminant . '<br>';
-        echo $discriminant->x .'<br>';
-        echo "Данное решение получено с данных a = $discriminant->a,
+        $result = 'Дискриминант = ' . $discriminant->discriminant . '<br>';
+        $result .= $discriminant->x . '<br>';
+        $result .= "Данное решение получено с данных a = $discriminant->a,
         b = $discriminant->b,
         c = $discriminant->c";
-
-
-
-
-
-//
-
+        return $result;
     }
 
 }
