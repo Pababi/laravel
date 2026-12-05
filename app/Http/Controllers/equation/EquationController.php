@@ -27,8 +27,8 @@ class EquationController
         $useCase = new Handler();
         $discriminant = $useCase($a, $b, $c);
         $result = 'Дискриминант = ' . $discriminant->discriminant . '<br>'
-        . $discriminant->x . '<br>'
-        . "Данное решение получено с данных a = $discriminant->a,
+            . $discriminant->x . '<br>'
+            . "Данное решение получено с данных a = $discriminant->a,
         b = $discriminant->b,
         c = $discriminant->c";
         return $result;
