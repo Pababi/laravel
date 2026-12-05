@@ -8,7 +8,6 @@ class EquationController
 {
     public function equationForm(): string
     {
-//        return 123;
         $html = '
         <form method="POST" action="/equation">
         <input type="text" name="a" placeholder="Значение A">
