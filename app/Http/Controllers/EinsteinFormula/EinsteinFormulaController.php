@@ -6,31 +6,30 @@ use App\UseCase\EinsteinFormula\Handler;
 
 class EinsteinFormulaController
 {
-    public function einsteinFormulaForm(): void
+    public function einsteinFormulaForm(): string
     {
-        $html = '<form action="/einstein" method="post">
+        $result = '<form action="/einstein" method="post">
         <input type="text" name="weight" placeholder="Масса">
         <input type="submit">
         </form>';
 
-        echo $html;
-
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
-
+        return $result. $listErrors;
     }
-    public function einsteinFormulaFormPost(EinsteinFormulaRequest $request): void
+    public function einsteinFormulaFormPost(EinsteinFormulaRequest $request): string
     {
         $weight = $request['weight'];
         $useCase = new Handler();
         $einsteinResult = $useCase($weight);
-        echo 'Вес = '. $einsteinResult->weight . '<br>';
-        echo 'Скорость света = '. $einsteinResult->speedLight . '<br>';
-        echo 'Энергия объекта = '. $einsteinResult->energy . '<br>';
+        return 'Вес = '. $einsteinResult->weight . '<br>'.
+        'Скорость света = '. $einsteinResult->speedLight . '<br>'.
+        'Энергия объекта = '. $einsteinResult->energy . '<br>';
     }
 
 }
