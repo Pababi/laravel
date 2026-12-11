@@ -6,9 +6,9 @@ use App\Models\Comment;
 
 class NewCommentController
 {
-    public function newComment(): void
+    public function newComment(): string
     {
-        $html = '<form method="post" action="/comment">
+        $result = '<form method="post" action="/comment">
         <input type="text" name="name" placeholder="Имя">
         <input type="text" name="email" placeholder="Эл. почта">
         <input type="text" name="topic" placeholder="Тема">
@@ -16,18 +16,19 @@ class NewCommentController
         <input type="submit">
         </form>';
 
-    echo $html;
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result. $listErrors;
     }
-    public function postCommentForm(NewCommentRequest $request): void
+    public function postCommentForm(NewCommentRequest $request): string
     {
         $comment = Comment::createComment($request['name'], $request['email'], $request['topic'], $request['text']);
         $comment ->save();
-        echo '<span style="color:green"> Пост успешно добавлен </span>';
+        return '<span style="color:green"> Пост успешно добавлен </span>';
     }
 }
