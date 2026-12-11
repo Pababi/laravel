@@ -6,24 +6,26 @@ use App\Models\Post;
 
 class NewPostController
 {
-    public function newPostForm(): void
+    public function newPostForm(): string
     {
-        $html = '<form method="POST" action="/new_post">
+        $result = '<form method="POST" action="/new_post">
 <input type="text" name="title" placeholder="Заголовок">
 <input type="text" name="description" placeholder="Описание">
 <input type="text" name="rating" placeholder="Рейтинг">
 <input type="submit">
 </form>';
-        echo $html;
-        echo Post::testText();
+
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result . $listErrors;
     }
-    public function newPostFromPost(NewPostRequest $request): void
+
+    public function newPostFromPost(NewPostRequest $request): string
     {
 //        $post = new Post();
 //        $post->title = $request['title'];
@@ -31,6 +33,6 @@ class NewPostController
 //        $post->rating = $request['rating'];
         $post = Post::factoryCreate($request['title'], $request['description']);
         $post->save();
-        echo '<span style="color:green"> Пост успешно добавлен </span>';
+        return '<span style="color:green"> Пост успешно добавлен </span>';
     }
 }
