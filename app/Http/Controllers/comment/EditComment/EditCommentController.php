@@ -6,36 +6,37 @@ use App\Models\Comment;
 
 class EditCommentController
 {
-    public function editCommentForm(): void
+    public function editCommentForm(): string
     {
-        $html = '<form method="POST" action="/editcomment">
+        $result = '<form method="POST" action="/editcomment">
         <input type="text" name="id" placeholder="id из базы данных">
         <input type="text" name="name" placeholder="Изменить имя">
         <input type="text" name="topic" placeholder="Изменить тему">
         <input type="text" name="text" placeholder="Изменить комментарий">
         <input type="submit"><br>';
-        echo $html;
+        $listComment = '';
         foreach (Comment::all() as $comment) {
-            echo 'id: ' . $comment->id. '<br>';
-            echo 'Имя: ' . $comment->name. '<br>';
-            echo 'Тема: ' . $comment->topic. '<br>';
-            echo 'text: ' . $comment->text. '<br>';
+            $listComment .= 'id: ' . $comment->id . '<br>' .
+                'Имя: ' . $comment->name . '<br>' .
+                'Тема: ' . $comment->topic . '<br>' .
+                'Text: ' . $comment->text . '<br>';
         }
-
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span><br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span><br>';
             }
         }
+        return $result . $listErrors . $listComment;
     }
 
-    public function editCommentFormPost(EditCommentRequest $request): void
+    public function editCommentFormPost(EditCommentRequest $request): string
     {
         $comment = comment::find($request['id']);
         $comment->updateComment($request['name'], $request['text'], $request['topic']);
         $comment->save();
-        echo '<span style="color:green">Пост успешно изменен</span>';
+        return '<span style="color:green">Пост успешно изменен</span>';
 
     }
 
