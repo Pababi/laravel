@@ -7,33 +7,32 @@ use App\UseCase\CircleArea\Handler;
 class CircleAreaController
 {
 
-    public function circleForm(): void
+    public function circleForm(): string
     {
-        $html = '<form method="POST" action="/circle">
+        $result = '<form method="POST" action="/circle">
       <input type="text" name="radius" placeholder="Значение r">
         <input type="submit">
         </form>';
-        echo $html;
 
-        // Или так (более безопасно)
+        $listErrors = '';
         $errors = session('errors', collect()); // Если ошибок нет - пустая коллекция
-
         // Теперь можно использовать $errors
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             } // или добавить в HTML
         }
+        return $result . $listErrors;
     }
 
-    public function circleFormPost(CircleAreaRequest $request): void
+    public function circleFormPost(CircleAreaRequest $request): string
     {
         $radius = $request['radius'];
         $useCase = new Handler();
         $areaResult = $useCase($radius);
-        echo 'Радиус = '. $areaResult->radius . '<br>';
-        echo 'Число Пи = '. $areaResult->pi . '<br>';
-        echo 'Площадь круга = '. $areaResult->area . '<br>';
+        return 'Радиус = '. $areaResult->radius . '<br>'.
+        'Число Пи = '. $areaResult->pi . '<br>'.
+        'Площадь круга = '. $areaResult->area . '<br>';
 
     }
 }
