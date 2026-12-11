@@ -7,28 +7,30 @@ use App\UseCase\MainDiagonalCube\Handler;
 class MainDiagonalCubeController
 {
 
-    public function mainDiagonalCubeForm(): void
+    public function mainDiagonalCubeForm(): string
     {
-        $html = '<form method="POST" action="/diagonal">
+        $result = '<form method="POST" action="/diagonal">
         <input type="text" name="length" placeholder="Длина стороны">
         <input type="submit">
         </form>';
-        echo $html;
+
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color:red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color:red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result . $listErrors;
     }
 
-    public function mainDiagonalCubeFormPost(MainDiagonalCubeRequest $request): void
+    public function mainDiagonalCubeFormPost(MainDiagonalCubeRequest $request): string
     {
         $length = $request['length'];
         $useCase = new Handler();
         $diagonal = $useCase($length);
-        echo 'Длина = ' . $diagonal->length . '<br>';
-        echo 'Главная диагональ куба = ' . $diagonal->diagonal . '<br>';
+        return 'Длина = ' . $diagonal->length . '<br>'.
+        'Главная диагональ куба = ' . $diagonal->diagonal . '<br>';
     }
 
 }
