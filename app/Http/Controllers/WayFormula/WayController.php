@@ -8,33 +8,34 @@ class WayController
 {
 
 
-    public function wayForm(): void
+    public function wayForm(): string
     {
-        $html = '<form action="/way" method="POST">
+        $result = '<form action="/way" method="POST">
      <input type="text" name="speed" placeholder="Скорость">
      <input type="text" name="time" placeholder="Время">
      <input type="submit">
      </form>';
-        echo $html;
 
+        $listErrors = null;
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result . $listErrors;
     }
 
-    public function wayFormPost(WayRequest $request): void
+    public function wayFormPost(WayRequest $request): string
     {
         $speed = $request['speed'];
         $time = $request['time'];
         $useCase = new Handler();
         $way = $useCase($speed, $time);
 
-        echo 'Скорость = ' . $way->speed . '<br>';
-        echo 'Время = ' . $way->time . '<br>';
-        echo 'Путь = ' . $way->way . '<br>';
+        return 'Скорость = ' . $way->speed . '<br>' .
+            'Время = ' . $way->time . '<br>' .
+            'Путь = ' . $way->way . '<br>';
     }
 
 }
