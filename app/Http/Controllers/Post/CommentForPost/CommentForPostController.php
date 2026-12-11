@@ -7,9 +7,9 @@ use App\Models\Post;
 
 class CommentForPostController
 {
-    public function commentForPostForm(): void
+    public function commentForPostForm(): string
     {
-        $html = '<form method="POST" action="/commentforpost">
+        $result = '<form method="POST" action="/commentforpost">
         <input type="text" name="id" placeholder="id поста к которому нужно привязать">
         <input type="text" name="name" placeholder="Имя">
         <input type="text" name="email" placeholder="Эл. почта">
@@ -17,20 +17,22 @@ class CommentForPostController
         <input type="text" name="text" placeholder="Комментарий">
         <input type="submit">
         </form>';
-        echo $html;
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $error) {
-                echo '<span style="color:red;">' . $error . '</span><br>';
+                $listErrors .= '<span style="color:red;">' . $error . '</span><br>';
             }
         }
+        return $result . $listErrors;
     }
 
-    public function commentForPostFormPost(CommentForPostRequest $request): void
+    public function commentForPostFormPost(CommentForPostRequest $request): string
     {
         $comment = Comment::createComment($request['name'], $request['email'], $request['topic'], $request['text']);
         $post = Post::find($request['id']);
         $post->comments()->save($comment);
+        return 'Комментарий был успешно создан';
     }
 
 }
