@@ -8,30 +8,32 @@ class PythagoreanTheoremController
 {
 
 
-    public function pythagoreanForm(): void
+    public function pythagoreanForm(): string
     {
-        $html = '<form action="/pythagorean" method="POST">
+        $result = '<form action="/pythagorean" method="POST">
      <input type="text" name="catheterA" placeholder="Катет А">
      <input type="text" name="catheterB" placeholder="Катет B">
      <input type="submit">
      </form>';
 
-        echo $html;
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result . $listErrors;
     }
-    public function pythagoreanFormPost(PythagoreanTheoremRequest $request): void
+
+    public function pythagoreanFormPost(PythagoreanTheoremRequest $request): string
     {
         $catheterA = $request['catheterA'];
         $catheterB = $request['catheterB'];
         $useCase = new Handler();
         $hypotenuse = $useCase($catheterA, $catheterB);
-        echo 'Катет А= '. $hypotenuse->catheterA .'<br>';
-        echo 'Катет B= '. $hypotenuse->catheterB .'<br>';
-        echo 'Гипотенуза= '. $hypotenuse->hypotenuse;
+        return 'Катет А= ' . $hypotenuse->catheterA . '<br>' .
+            'Катет B= ' . $hypotenuse->catheterB . '<br>' .
+            'Гипотенуза= ' . $hypotenuse->hypotenuse;
     }
 }
