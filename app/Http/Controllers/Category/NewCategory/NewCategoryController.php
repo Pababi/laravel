@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Category\NewCategory;
 
 use App\Models\Category;
+use App\UseCase\NewCategory\Handler;
 
 class NewCategoryController
 {
@@ -27,8 +28,8 @@ class NewCategoryController
 
     public function newCategoryFormPost(NewCategoryRequest $request): string
     {
-        $category = Category::createCategory($request['title'], $request['topic'], $request['description']);
-        $category->save();
+        $useCase = new Handler();
+        $useCase($request['title'], $request['topic'], $request['description']);
         return '<span style="color:green"> Пост успешно добавлен </span>';
     }
 }
