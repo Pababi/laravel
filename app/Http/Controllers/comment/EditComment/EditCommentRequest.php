@@ -10,7 +10,7 @@ class EditCommentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'integer', 'exists:comments,id'],
+            'id' => ['required', 'integer',],
             'name' => ['required', 'string', 'min:3'],
             'topic' => ['required', 'string', 'min:5', 'max:50'],
             'text' => ['required','string', 'min:20', 'max:1000'],
@@ -22,7 +22,6 @@ class EditCommentRequest extends FormRequest
         return [
             'id.required' => 'Поле id не должно быть пустым',
             'id.integer' => 'В поле id должно быть число',
-            'id.exists' => 'В базе данных не такого id',
             'name.required' => 'Поле имени не должно быть пустым',
             'name.min' => 'В поле имени должно быть минимум 3 символа',
             'topic.required' => 'Поле темы не должно быть пустым',

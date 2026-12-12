@@ -35,8 +35,13 @@ class EditCommentController
     public function editCommentFormPost(EditCommentRequest $request): string
     {
         $useCase = new Handler();
-        $useCase($request['id'], $request['name'], $request['topic'], $request['text']);
-        return '<span style="color:green">Пост успешно изменен</span>';
+        try {
+            $useCase($request['id'], $request['name'], $request['topic'], $request['text']);
+            return '<span style="color:green">Комментарий успешно изменен</span>';
+        } catch (\Exception $e) {
+
+            return '<span style="color:red">' . $e->getMessage() . '</span>';
+        }
 
     }
 
