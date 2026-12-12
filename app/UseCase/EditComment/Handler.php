@@ -8,7 +8,9 @@ use Exception;
 
 class Handler
 {
+
     /**
+     * @throws CommentException
      * @throws Exception
      */
     public function __invoke(int $id, string $name, string $text, string $topic) : void
