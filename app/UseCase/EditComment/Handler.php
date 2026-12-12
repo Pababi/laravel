@@ -11,11 +11,14 @@ class Handler
     /**
      * @throws Exception
      */
-    public function __invoke(int $id, string $name, string $text, string $topic)
+    public function __invoke(int $id, string $name, string $text, string $topic) : void
     {
         $comment = comment::find($id);
+        if ($name == 'abv') {
+            throw new Exception('Имя не может быть "abv"');
+        }
         if (is_null($comment)) {
-            throw new Exception("Комментарий с id $id не найден");
+            throw new CommentException("Комментарий с id $id не найден");
         }
         $comment->updateComment($name, $text, $topic);
         $comment->save();

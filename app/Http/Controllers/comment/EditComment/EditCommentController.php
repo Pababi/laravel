@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\comment\EditComment;
 
 use App\Models\Comment;
+use App\UseCase\EditComment\CommentException;
 use App\UseCase\EditComment\Handler;
 
 class EditCommentController
@@ -38,9 +39,12 @@ class EditCommentController
         try {
             $useCase($request['id'], $request['name'], $request['topic'], $request['text']);
             return '<span style="color:green">Комментарий успешно изменен</span>';
+        } catch (CommentException $e) {
+
+            return '<span style="color:red">Ошибка комментария ' . $e->getMessage() . '</span>';
         } catch (\Exception $e) {
 
-            return '<span style="color:red">' . $e->getMessage() . '</span>';
+            return '<span style="color:red">Общая ошибка ' . $e->getMessage() . '</span>';
         }
 
     }
