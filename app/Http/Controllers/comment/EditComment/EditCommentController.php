@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\comment\EditComment;
 
 use App\Models\Comment;
+use App\UseCase\EditComment\Handler;
 
 class EditCommentController
 {
@@ -33,9 +34,8 @@ class EditCommentController
 
     public function editCommentFormPost(EditCommentRequest $request): string
     {
-        $comment = comment::find($request['id']);
-        $comment->updateComment($request['name'], $request['text'], $request['topic']);
-        $comment->save();
+        $useCase = new Handler();
+        $useCase($request['id'], $request['name'], $request['topic'], $request['text']);
         return '<span style="color:green">Пост успешно изменен</span>';
 
     }
