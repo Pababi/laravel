@@ -45,8 +45,9 @@ class EditCommentController
         } catch (\Exception $e) {
 
             return '<span style="color:red">Общая ошибка ' . $e->getMessage() . '</span>';
+//        } catch (\Throwable $e) {
+//            return '<span style="color:red">Критическая ошибка' . $e->getMessage() . '</span>';
         }
-
     }
 
 }
