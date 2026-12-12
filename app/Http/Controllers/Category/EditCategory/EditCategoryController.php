@@ -8,29 +8,30 @@ use App\Models\Category;
 
 class EditCategoryController
 {
-    public function editCategoryForm(): void
+    public function editCategoryForm(): string
     {
-        $html = '<form method="POST" action="/editcategory">
+        $result = '<form method="POST" action="/editcategory">
         <input type="text" name="id" placeholder="id из базы данных">
         <input type="text" name="title" placeholder="Изменить название">
         <input type="text" name="topic" placeholder="Изменить тему">
         <input type="text" name="description" placeholder="Изменить описание">
         <input type="submit"><br>';
-        echo $html;
 
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span><br>';
+                $listErrors .=  '<span style="color: red;">' . $message . '</span><br>';
             }
         }
+        return $result . $listErrors;
     }
 
-    public function editCategoryFormPost(EditCategoryRequest $request)
+    public function editCategoryFormPost(EditCategoryRequest $request): string
     {
         $category = Category::find($request['id']);
         $category->updateCategory($request['title'], $request['topic'], $request['description']);
         $category->save();
-        echo '<span style="color:green">Пост успешно изменен</span>';
+        return '<span style="color:green">Пост успешно изменен</span>';
     }
 }

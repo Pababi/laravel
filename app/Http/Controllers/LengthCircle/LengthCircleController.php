@@ -8,33 +8,31 @@ class LengthCircleController
 {
 
 
-    public function lengthCircleForm(): void
+    public function lengthCircleForm(): string
     {
-        $html = '<form method="POST" action="/length_circle">
+        $result = '<form method="POST" action="/length_circle">
         <input type="text" name="radius" placeholder="Радиус">
         <input type="submit">
         </form>';
 
-        echo $html;
-
+        $listErrors = '';
         $errors = session('errors', collect());
-
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
-
+        return $result . $listErrors;
     }
 
-    public function lengthCircleFormPost(LengthCircleRequest $request): void
+    public function lengthCircleFormPost(LengthCircleRequest $request): string
     {
         $radius = $request['radius'];
         $useCase = new Handler();
         $lengthCircleResult = $useCase($radius);
-        echo 'Радиус = ' . $lengthCircleResult->radius . '<br>';
-        echo 'Число пи = ' . $lengthCircleResult->pi . '<br>';
-        echo 'Длина окружности = ' . $lengthCircleResult->lengthCircle . '<br>';
+        return 'Радиус = ' . $lengthCircleResult->radius . '<br>' .
+            'Число пи = ' . $lengthCircleResult->pi . '<br>' .
+            'Длина окружности = ' . $lengthCircleResult->lengthCircle . '<br>';
     }
 
 }

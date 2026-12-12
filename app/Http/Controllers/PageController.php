@@ -5,23 +5,23 @@ use Illuminate\Http\Request;
 
 class PageController
 {
-    public function showHome(): void
+    public function showHome(): string
     {
-        $html = '<form method="post" action="/skills">
+        $result = '<form method="post" action="/skills">
 <input type="text" value="Create Post" name="title">
 <input type="text" value="Описание" name="description">
 <button>Отправить</button>
 </form>';
-        echo  $html;
+        return $result;
     }
     public function showSkills(int $id): string {
         return 'Текущий id='. $id;
     }
-    public function createPost(Request $request) {
+    public function createPost(Request $request):string {
         $array=$request->all();
         var_dump($array);
-        echo $array['title'];
-        dd($array['description']);
+        return $array['title'].
+        dd($array['description']).
         dd($request->all());
     }
 }

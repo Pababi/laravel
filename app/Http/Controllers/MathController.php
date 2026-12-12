@@ -7,33 +7,35 @@ use Illuminate\Validation\Validator;
 
 class MathController
 {
-    private function quadraticEquation(int $a, int $b, int $c, string $name, string $surname) {
-        echo "a=" . $a . "<br>";
-        echo "b=" . $b . "<br>";
-        echo "c=" . $c . "<br>";
-        $d = $b * $b - 4 * $a * $c;
-        echo "D = " . $d . "<br>";
-        if ($d < 0 ){
-            echo "D меньше 0<br>";
-            echo "Действительных корней нет<br>";
-        } elseif ($d == 0 ){
-            echo "D равно 0<br>";
-            $x1 = -$b / 2 * $a;
-            echo "x1 = " . $x1 . "<br>";
-        }
-        else {
-            echo "D больше 0<br>";
-            $x1 = -$b + sqrt($d) / 2 * $a;
-            $x2 = -$b - sqrt($d) / 2 * $a;
-            echo "x1 = " . $x1 . "<br>";
-            echo "x2 = " . $x2 . "<br>";
-        }
-        echo 'Ваша фамилия - '. $surname. '<br>';
-        echo 'Ваше имя - ' .$name. '<br>';
-    }
-    public function mathForm() : void
+    private function quadraticEquation(int $a, int $b, int $c, string $name, string $surname): string
     {
-        $html = '<form method="POST" action="/math">
+        $d = $b * $b - 4 * $a * $c;
+        $result = "Ваша фамилия - " . $surname . "<br>" .
+            "Ваше имя - " . $name . "<br>" .
+            "a= " . $a . "<br>" .
+            "b= " . $b . "<br>" .
+            "c= " . $c . "<br>" .
+            "d= " . $d . "<br>";
+
+
+        if ($d < 0) {
+            return $result . "D меньше 0<br>Действительных корней нет<br>";
+        }
+
+        if ($d == 0) {
+            $x = -$b / (2 * $a);
+            return $result . "D равно 0<br>x = " . $x . "<br>";
+        }
+
+        $sqrtD = sqrt($d);
+        $x1 = (-$b + $sqrtD) / (2 * $a);
+        $x2 = (-$b - $sqrtD) / (2 * $a);
+        return $result . "D больше 0<br>x1 = $x1<br>x2 = $x2<br>";
+    }
+
+    public function mathForm(): string
+    {
+        $result = '<form method="POST" action="/math">
       <input type="text" name="a" placeholder="Значение а">
         <input type="text" name="b"  placeholder="Значение b">
         <input type="text" name="c"  placeholder="Значение c">
@@ -41,19 +43,21 @@ class MathController
         <input type="text" name="name" placeholder="Имя">
         <input type="submit">
         </form>';
-        echo $html;
 
+        $listErrors = null;
         // Или так (более безопасно)
         $errors = session('errors', collect()); // Если ошибок нет - пустая коллекция
 
         // Теперь можно использовать $errors
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo "<span style=\"color: red;\">$message</span>" . '<br>'; // или добавить в HTML
+                $listErrors .= "<span style=\"color: red;\">$message</span>" . '<br>'; // или добавить в HTML
             }
         }
+        return $result . $listErrors;
     }
-    public function mathFormPost(Request $request): void
+
+    public function mathFormPost(Request $request): string
     {
 
         $validated = $request->validate([
@@ -64,7 +68,7 @@ class MathController
             'surname' => ['required', 'min:3', 'ascii', 'max:17'],
             'name' => ['required', 'min:3', 'ascii', 'max:58'],
         ]);
-        $this->quadraticEquation($validated['a'],$validated['b'],$validated['c'] ,$validated['surname'],$validated['name']);
+        return $this->quadraticEquation($validated['a'], $validated['b'], $validated['c'], $validated['surname'], $validated['name']);
     }
 
 }

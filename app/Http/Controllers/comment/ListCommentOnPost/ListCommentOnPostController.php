@@ -6,23 +6,24 @@ use App\Models\Comment;
 
 class ListCommentOnPostController
 {
-    public function listCommentOnPost(): void
+    public function listCommentOnPost(): string
     {
-        echo '<h2>Список всех комментариев</h2>';
+        $heading = '<h2>Список всех комментариев</h2>';
 
+        $listComment = '';
         foreach (Comment::all() as $comment)
         {
-            echo '<br>';
-            echo 'ID: ' . $comment->id . '<br>';
-            echo 'Имя: ' . $comment->name . '<br>';
-            echo 'Email: ' . $comment->email . '<br>';
-            echo 'Тема: ' . $comment->topic . '<br>';
-            echo 'Комментарий: '. $comment->text . '<br>';
-            echo 'Id поста: ' . $comment->post->id . '<br>';
-            echo 'Заголовок поста: ' . $comment->post->title . '<br>';
+            $listComment .= '<br>'.
+            'ID: ' . $comment->id . '<br>'.
+            'Имя: ' . $comment->name . '<br>'.
+            'Email: ' . $comment->email . '<br>'.
+            'Тема: ' . $comment->topic . '<br>'.
+            'Комментарий: '. $comment->text . '<br>'.
+            'Id поста: ' . $comment->post->id . '<br>'.
+            'Заголовок поста: ' . $comment->post->title . '<br>';
 
         }
-
+        return $heading . $listComment;
 
     }
 

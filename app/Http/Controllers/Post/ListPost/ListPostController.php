@@ -7,28 +7,30 @@ use Illuminate\Http\Request;
 
 class ListPostController
 {
-    public function listPostPage(): void
+    public function listPostPage(): string
     {
-        echo '<h2>Список всех постов</h2>';
-        foreach (Post::all() as $post)
-        {
-            echo '<br>';
-            echo 'ID: ' . $post->id . '<br>';
-            echo 'Title: ' . $post->title . '<br>';
-            echo 'Description: ' . $post->description . '<br>';
-            echo 'Рейтинг: '. $post->rating . '<br>';
-            echo '<form method="POST" action="/list-post-delete">
+        $header = '<h2>Список всех постов</h2>';
+        $listPost = '';
+        foreach (Post::all() as $post) {
+            $listPost .= '<br>'.
+            'ID: ' . $post->id . '<br>'.
+             'Title: ' . $post->title . '<br>'.
+             'Description: ' . $post->description . '<br>'.
+             'Рейтинг: ' . $post->rating . '<br>'.
+             '<form method="POST" action="/list-post-delete">
 <input type="hidden" name="id" value="' . $post->id . '">
 <input type="submit" value="Удалить"></form>';
 
         }
+        return $header . $listPost;
 
     }
-    public function deletePost(Request $request): void
+
+    public function deletePost(Request $request): string
     {
         $post = Post::find($request['id']);
         $post->delete();
-        echo '<span style="color: green">Пост успешно удален</span>';
+        return '<span style="color: green">Пост успешно удален</span>';
     }
 
 }

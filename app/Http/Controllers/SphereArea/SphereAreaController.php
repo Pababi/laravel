@@ -8,31 +8,32 @@ class SphereAreaController
 {
 
 
-    public function sphereAreaForm(): void
+    public function sphereAreaForm(): string
     {
-        $html = '<form action="/sphere" method="POST">
+        $result = '<form action="/sphere" method="POST">
      <input type="text" name="radius" placeholder="Радиус">
      <input type="submit">
      </form>';
 
-        echo $html;
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result . $listErrors;
 
     }
 
-    public function sphereAreaFormPost(SphereAreaRequest $request):void
+    public function sphereAreaFormPost(SphereAreaRequest $request): string
     {
         $radius = $request['radius'];
         $useCase = new Handler();
         $sphereArea = $useCase($radius);
-        echo 'Радиус = '. $sphereArea->radius . '<br>';
-        echo 'π= '. pi() . '<br>';
-        echo 'Площадь сферы = ' . $sphereArea->sphereArea . '<br>';
+        return 'Радиус = ' . $sphereArea->radius . '<br>' .
+            'π= ' . pi() . '<br>' .
+            'Площадь сферы = ' . $sphereArea->sphereArea . '<br>';
     }
 
 }

@@ -8,36 +8,36 @@ class TrapezoidAreaController
 {
 
 
-    public function trapezoidAreaForm(): void
+    public function trapezoidAreaForm(): string
     {
-        $html = '<form action="/trapezoid" method="POST">
+        $result = '<form action="/trapezoid" method="POST">
      <input type="text" name="lengthA" placeholder="Длина А">
      <input type="text" name="lengthB" placeholder="Длина B">
      <input type="text" name="height" placeholder="Высота">
      <input type="submit">
      </form>';
 
-        echo $html;
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
-
+        return $result . $listErrors;
     }
 
-    public function trapezoidAreaFormPost(TrapezoidAreaRequest $request): void
+    public function trapezoidAreaFormPost(TrapezoidAreaRequest $request): string
     {
         $lengthA = $request['lengthA'];
         $lengthB = $request['lengthB'];
         $height = $request['height'];
         $useCase = new Handler();
         $trapezoidArea = $useCase($lengthA, $lengthB, $height);
-        echo 'Длина A= '. $trapezoidArea->lengthA . '<br>';
-        echo 'Длина B= '. $trapezoidArea->lengthB . '<br>';
-        echo 'Высота = '. $trapezoidArea->height . '<br>';
-        echo 'Площадь трапеции = '. $trapezoidArea->trapezoidArea .'<br>';
+        return 'Длина A= ' . $trapezoidArea->lengthA . '<br>' .
+            'Длина B= ' . $trapezoidArea->lengthB . '<br>' .
+            'Высота = ' . $trapezoidArea->height . '<br>' .
+            'Площадь трапеции = ' . $trapezoidArea->trapezoidArea . '<br>';
     }
 
 }

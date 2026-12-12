@@ -6,28 +6,29 @@ use App\Models\Category;
 
 class NewCategoryController
 {
-    public function newCategoryForm() : void
+    public function newCategoryForm(): string
     {
-        $html = '<form method="post" action="/category">
+        $result = '<form method="post" action="/category">
         <input type="text" name="title" placeholder="Название">
         <input type="text" name="topic" placeholder="Тема">
         <input type="text" name="rating" placeholder="рейтинг">
         <input type="text" name="description" placeholder="Описание">
         <input type="submit">';
 
-        echo $html;
+        $listErrors = '';
         $errors = session('errors', collect());
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span><br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span><br>';
             }
         }
+        return $result. $listErrors;
     }
 
-    public function newCategoryFormPost(NewCategoryRequest $request): void
+    public function newCategoryFormPost(NewCategoryRequest $request): string
     {
-        $category = Category::createCategory($request['title'],$request['topic'], $request['description']);
+        $category = Category::createCategory($request['title'], $request['topic'], $request['description']);
         $category->save();
-        echo '<span style="color:green"> Пост успешно добавлен </span>';
+        return '<span style="color:green"> Пост успешно добавлен </span>';
     }
 }

@@ -8,36 +8,37 @@ class TriangleAreaController
 {
 
 
-    public function triangleAreaForm(): void
+    public function triangleAreaForm(): string
     {
-        $html = '<form method="POST" action="/triangle">
+        $result = '<form method="POST" action="/triangle">
         <input type="text" name="length" placeholder="Длина основания a">
         <input type="text" name="height" placeholder="Высота h">
         <input type="submit">
         </form>';
 
-        echo $html;
 
+        $listErrors = null;
         $errors = session('errors', collect());
 
-        if ($errors && $errors->any()) {
+        if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                echo '<span style="color: red;">' . $message . '</span>' . '<br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span>' . '<br>';
             }
         }
+        return $result . $listErrors;
     }
 
-    public function triangleAreaFormPost(TriangleAreaRequest $request): void
+    public function triangleAreaFormPost(TriangleAreaRequest $request): string
     {
         $height = $request['height'];
         $length = $request['length'];
         $useCase = new Handler();
         $area = $useCase($height, $length);
 
-        echo 'Высота = ' . $area->height. '<br>';
-        echo 'Длина основания = ' . $area->length . '<br>';
-        echo 'Площадь треугольника = ' . $area->area;
-        echo 'Площадь двух треугольников = '. $area->area*2;
+        return 'Высота = ' . $area->height . '<br>'.
+         'Длина основания = ' . $area->length . '<br>'.
+         'Площадь треугольника = ' . $area->area. '<br>'.
+         'Площадь двух треугольников = ' . $area->area * 2;
     }
 
 

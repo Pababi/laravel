@@ -6,12 +6,13 @@ use App\UseCase\Discriminant\Handler;
 
 class EquationList
 {
-    public function equationList() : void
+    public function equationList() : string
     {
-        echo '<h3>Список истории расчётов</h3> <br>';
+        $header = '<h3>Список истории расчётов</h3> <br>';
         $useCode = new Handler();
         $listEquation = $useCode;
-        echo $listEquation->equationList();
+        $list = $listEquation->equationList();
+        return $header . $list;
 
     }
 }
