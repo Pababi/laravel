@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Post\CommentForPost;
 
 use App\Models\Comment;
 use App\Models\Post;
+use App\UseCase\CommentForPost\Handler;
 
 class CommentForPostController
 {
@@ -29,9 +30,8 @@ class CommentForPostController
 
     public function commentForPostFormPost(CommentForPostRequest $request): string
     {
-        $comment = Comment::createComment($request['name'], $request['email'], $request['topic'], $request['text']);
-        $post = Post::find($request['id']);
-        $post->comments()->save($comment);
+        $useCase = new Handler();
+        $useCase($request['name'], $request['email'], $request['topic'], $request['text'], $request['id']);
         return 'Комментарий был успешно создан';
     }
 
