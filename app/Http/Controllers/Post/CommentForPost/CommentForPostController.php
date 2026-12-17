@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Post\CommentForPost;
 
 use App\Models\Comment;
 use App\Models\Post;
+use App\UseCase\CommentForPost\CommentForPostException;
 use App\UseCase\CommentForPost\Handler;
+use App\UseCase\EditComment\CommentException;
 
 class CommentForPostController
 {
@@ -31,8 +33,13 @@ class CommentForPostController
     public function commentForPostFormPost(CommentForPostRequest $request): string
     {
         $useCase = new Handler();
-        $useCase($request['name'], $request['email'], $request['topic'], $request['text'], $request['id']);
-        return 'Комментарий был успешно создан';
+        try {
+            $useCase($request['name'], $request['email'], $request['topic'], $request['text'], $request['id']);
+            return 'Комментарий был успешно создан';
+        } catch (CommentForPostException $e) {
+            return '<span style="color:red">' . $e->getMessage() . '</span>';
+        }
+
     }
 
 }
