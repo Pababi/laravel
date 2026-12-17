@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Category\EditCategory;
 
 use App\Models\Categhory;
 use App\Models\Category;
+use App\UseCase\EditCategory\CategoryException;
+use App\UseCase\EditCategory\CategoryExceptionTopic;
 use App\UseCase\EditCategory\Handler;
 
 class EditCategoryController
@@ -31,7 +33,13 @@ class EditCategoryController
     public function editCategoryFormPost(EditCategoryRequest $request): string
     {
         $useCase = new Handler();
-        $useCase($request['id'], $request['title'], $request['topic'], $request['description']);
-        return '<span style="color:green">Пост успешно изменен</span>';
+        try {
+            $useCase($request['id'], $request['title'], $request['topic'], $request['description']);
+            return '<span style="color:green">Пост успешно изменен</span>';
+        } catch (CategoryException $e) {
+            return '<span style="color:red">Произошла ошибка: ' . $e->getMessage() . '</span>';
+        } catch (CategoryExceptionTopic $e) {
+            return '<span style="color:red">Допущенна ошибка при вводе: ' . $e->getMessage() . '</span>';
+        }
     }
 }
