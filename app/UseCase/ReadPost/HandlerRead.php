@@ -6,9 +6,15 @@ use App\Models\Post;
 
 class HandlerRead
 {
+    /**
+     * @throws ReadPostException
+     */
     public function __invoke(string $id, ) : string
     {
         $posts = Post::find($id);
+        if (is_null($posts)) {
+            throw new ReadPostException("В базе данных данного не найден данный ID:$id");
+        }
         $post = '<h3>Сам пост</h3>' .
             'id: ' . $posts->id . '<br>' .
             'Заголовок(до): ' . $posts->title . '<br>' .

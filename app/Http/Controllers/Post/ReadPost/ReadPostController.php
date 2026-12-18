@@ -6,6 +6,7 @@ use App\Models\Comment;
 use App\Models\Post;
 use App\UseCase\ReadPost\HandlerRead;
 use App\UseCase\ListPost\Handler;
+use App\UseCase\ReadPost\ReadPostException;
 use Illuminate\Http\Request;
 
 class ReadPostController
@@ -29,7 +30,11 @@ class ReadPostController
     public function readPostFormPost(ReadPostRequest $request): string
     {
         $useCase = new HandlerRead();
-        return $useCase($request['id']);
+        try {
+        return $useCase($request['id']);} catch (ReadPostException $e)
+        {
+            return '<span style="color: red">' . $e->getMessage() . '</span>';
+        }
     }
 
     public function delete(Request $request): string
