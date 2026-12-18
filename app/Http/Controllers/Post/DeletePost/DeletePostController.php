@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Post\DeletePost;
 
 use App\Models\Post;
+use App\UseCase\DeletePost\DeletePostException;
 use App\UseCase\DeletePost\Handler;
 
 class DeletePostController
@@ -25,8 +26,13 @@ class DeletePostController
     public function deletePostFormPost(DeletePostRequest $request): string
     {
         $useCase = new Handler();
-        $useCase($request['id']);
-        return '<label style="color: green">Пост удален</label>';
+        try {
+            $useCase($request['id']);
+
+            return '<label style="color: green">Пост удален</label>';
+        } catch (DeletePostException $e) {
+            return '<span style="color: red">' . $e->getMessage() . '</span>';
+        }
     }
 
 }

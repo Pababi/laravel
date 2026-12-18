@@ -9,7 +9,7 @@ class DeletePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'integer', 'exists:posts,id'],
+            'id' => ['required', 'integer'],
         ];
     }
     public function messages(): array
