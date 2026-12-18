@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Post\ReadPost;
 
 use App\Models\Comment;
 use App\Models\Post;
+use App\UseCase\ReadPost\HandlerRead;
+use App\UseCase\ListPost\Handler;
 use Illuminate\Http\Request;
 
 class ReadPostController
@@ -26,33 +28,14 @@ class ReadPostController
 
     public function readPostFormPost(ReadPostRequest $request): string
     {
-        $posts = Post::find($request['id']);
-        $post = '<h3>Сам пост</h3>' .
-            'id: ' . $posts->id . '<br>' .
-            'Заголовок(до): ' . $posts->title . '<br>' .
-            'Описание(до): ' . $posts->description . '<br>' .
-            'Рейтинг(до): ' . $posts->rating . '<br>' .
-            '<form method="POST" action="/read-post-delete">
-<input type="hidden" name="id" value="' . $posts->id . '">
-<input type="submit" value="Удалить"></form>';
-        $listComments = '';
-        $header = '';
-        if ($posts->comments->count() > 0) {
-            $header = '<h4>Комментарий к посту</h4>';
-            foreach ($posts->comments as $comment) {
-                $listComments .= 'Имя комментатора: ' . $comment->name . '<br>' .
-                    'Эл.почта: ' . $comment->email . '<br>' .
-                    'Тема: ' . $comment->topic . '<br>' .
-                    'Комментарий:' . $comment->text . '<br>';
-            }
-        }
-        return $post . $header . $listComments;
+        $useCase = new HandlerRead();
+        return $useCase($request['id']);
     }
 
     public function delete(Request $request): string
     {
-        $posts = Post::find($request['id']);
-        $posts->delete();
+        $useCaseDelete = new Handler();
+        $useCaseDelete($request['id']);
         return '<span style="color: green">Пост успешно удален</span>';
     }
 
