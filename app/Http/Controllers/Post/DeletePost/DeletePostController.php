@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Post\DeletePost;
 
 use App\Models\Post;
+use App\UseCase\DeletePost\Handler;
 
 class DeletePostController
 {
@@ -23,8 +24,8 @@ class DeletePostController
 
     public function deletePostFormPost(DeletePostRequest $request): string
     {
-        $post = Post::find($request['id']);
-        $post->delete();
+        $useCase = new Handler();
+        $useCase($request['id']);
         return '<label style="color: green">Пост удален</label>';
     }
 
