@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Post\EditPost;
 
 use App\Models\Post;
+use App\UseCase\EditPost\EditPostException;
 use App\UseCase\EditPost\Handler;
 
 class EditPostController
@@ -32,7 +33,11 @@ class EditPostController
     public function editPostFormPost(EditPostRequest $request): string
     {
         $useCase = new Handler();
-        $useCase($request['id'], $request['title'], $request['description']);
-        return '<span style="color:green">Пост успешно изменен</span>';
+        try {
+            $useCase($request['id'], $request['title'], $request['description']);
+            return '<span style="color:green">Пост успешно изменен</span>';
+        } catch (EditPostException $e) {
+            return '<span style="color:red">' . $e->getMessage() . '</span>';
+        }
     }
 }
