@@ -10,7 +10,7 @@ class EditCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'integer', 'exists:categories,id'],
+            'id' => ['required', 'integer'],
             'title' => ['required', 'string', 'min:3'],
             'topic' => ['required', 'string', 'min:5', 'max:10'],
             'description' => ['required','string', 'min:10', 'max:100'],

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\UseCase\ExamplePost\Handler;
 
 class PostController
 {
@@ -18,10 +19,8 @@ $post->save();
 
     public function show(string $id): string
     {
-        $post = Post::find($id);
-        $post->title = $post->title . 'Аппельсин.';
-        $post->save();
-        return "Это страница просмотра поста ". $post->title;
+        $useCase = new Handler();
+        return $useCase($id);
     }
 
 }

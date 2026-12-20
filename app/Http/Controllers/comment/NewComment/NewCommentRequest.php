@@ -11,7 +11,7 @@ class NewCommentRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'min:3'],
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string',],
             'topic' => ['required', 'string', 'min:5', 'max:50'],
             'text' => ['required','string', 'min:20', 'max:1000'],
         ];

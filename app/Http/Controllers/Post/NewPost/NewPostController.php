@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Post\NewPost;
 
 use App\Models\Post;
+use App\UseCase\NewPost\Handler;
 
 class NewPostController
 {
@@ -31,8 +32,8 @@ class NewPostController
 //        $post->title = $request['title'];
 //        $post->description = $request['description'];
 //        $post->rating = $request['rating'];
-        $post = Post::factoryCreate($request['title'], $request['description']);
-        $post->save();
+        $useCase = new Handler();
+        $useCase($request['title'], $request['description'],);
         return '<span style="color:green"> Пост успешно добавлен </span>';
     }
 }

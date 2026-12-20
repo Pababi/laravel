@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\UseCase\Greeting\Handler;
+
 class GreetingController
 {
         public function greeting():string
         {
-            return ' Hello World';
+            $useCase = new  Handler();
+            return $useCase->greeting();
         }
 }

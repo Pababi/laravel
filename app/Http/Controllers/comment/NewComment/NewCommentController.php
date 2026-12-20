@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\comment\NewComment;
 
 use App\Models\Comment;
+use App\UseCase\EditComment\CommentException;
+use App\UseCase\NewComment\CommentEmailException;
+use App\UseCase\NewComment\Handler;
 
 class NewCommentController
 {
@@ -27,8 +30,11 @@ class NewCommentController
     }
     public function postCommentForm(NewCommentRequest $request): string
     {
-        $comment = Comment::createComment($request['name'], $request['email'], $request['topic'], $request['text']);
-        $comment ->save();
+        $useCase = new Handler();
+        try {$useCase($request['name'], $request['email'], $request['topic'], $request['text']);
         return '<span style="color:green"> Пост успешно добавлен </span>';
+        } catch (CommentEmailException $e) {
+            return '<span style="color:red">' . $e->getMessage() . '</span>';
+        }
     }
 }

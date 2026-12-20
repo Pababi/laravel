@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Category\EditCategory;
 
 use App\Models\Categhory;
 use App\Models\Category;
+use App\UseCase\EditCategory\CategoryException;
+use App\UseCase\EditCategory\CategoryExceptionTopic;
+use App\UseCase\EditCategory\Handler;
 
 class EditCategoryController
 {
@@ -21,7 +24,7 @@ class EditCategoryController
         $errors = session('errors', collect());
         if ($errors && $errors->isNotEmpty()) {
             foreach ($errors->all() as $message) {
-                $listErrors .=  '<span style="color: red;">' . $message . '</span><br>';
+                $listErrors .= '<span style="color: red;">' . $message . '</span><br>';
             }
         }
         return $result . $listErrors;
@@ -29,9 +32,14 @@ class EditCategoryController
 
     public function editCategoryFormPost(EditCategoryRequest $request): string
     {
-        $category = Category::find($request['id']);
-        $category->updateCategory($request['title'], $request['topic'], $request['description']);
-        $category->save();
-        return '<span style="color:green">Пост успешно изменен</span>';
+        $useCase = new Handler();
+        try {
+            $useCase($request['id'], $request['title'], $request['topic'], $request['description']);
+            return '<span style="color:green">Пост успешно изменен</span>';
+        } catch (CategoryException $e) {
+            return '<span style="color:red">Произошла ошибка: ' . $e->getMessage() . '</span>';
+        } catch (CategoryExceptionTopic $e) {
+            return '<span style="color:red">Допущенна ошибка при вводе: ' . $e->getMessage() . '</span>';
+        }
     }
 }
